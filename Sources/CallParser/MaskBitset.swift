@@ -277,6 +277,22 @@ public struct BitsetMaskIndex: Sendable {
     return hits
   }
 
+  /// Resolves an incomplete portable prefix only when all compatible masks
+  /// identify the same entity. Return an entity-level record when available.
+  func unambiguousEntityCandidates(forPrefix bits: [UInt64]) -> [PrefixData] {
+    guard let first = bits.first, first != 0 else { return [] }
+    let firstBit = first.trailingZeroBitCount
+    var candidates: [PrefixData] = []
+    for (key, bucket) in buckets where key & 255 == firstBit && key >> 8 >= bits.count {
+      for entry in bucket where zip(entry.mask.positions, bits).allSatisfy({ $0 & $1 != 0 }) {
+        candidates.append(entry.data)
+      }
+    }
+    let entities = Set(candidates.map(\.dxccEntity))
+    guard entities.count == 1 else { return [] }
+    return candidates
+  }
+
   /// Total number of stored entries across all buckets. A single mask may
   /// be present under multiple first-character buckets.
   public var entryCount: Int { buckets.values.reduce(0) { $0 + $1.count } }

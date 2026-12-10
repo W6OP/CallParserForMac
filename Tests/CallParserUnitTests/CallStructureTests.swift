@@ -3,6 +3,8 @@ import Testing
 
 struct CallStructureTests {
     @Test func twoComponentCalls() {
+        // Test cases group the input with the three expected fields.
+        // swiftlint:disable:next large_tuple
         let cases: [(String, CallStructureType, String, String)] = [
             ("W6OP/4", .callDigit, "W6OP", "4"),
             ("W6OP/P", .callPortable, "W6OP", "P"),
@@ -21,6 +23,8 @@ struct CallStructureTests {
         }
     }
     @Test func threeComponentCalls() {
+        // Test cases group the input with the three expected fields.
+        // swiftlint:disable:next large_tuple
         let cases: [(String, CallStructureType, String, String)] = [
             ("W6OP/4/P", .callDigitPortable, "W6OP", "4"),
             ("W6OP/4/JOHN", .callDigitText, "W6OP", "4"),

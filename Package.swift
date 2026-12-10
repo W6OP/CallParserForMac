@@ -13,12 +13,12 @@ let package = Package(
         // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
             name: "CallParser",
-            targets: ["CallParser"]),
+            targets: ["CallParser"])
     ],
     dependencies: [
         // Dependencies declare other packages that this package depends on.
         // .package(url: /* package url */, from: "1.0.0"),
-       //.package(url: "https://github.com/apple/swift-algorithms", from: "1.0.0"),
+       // .package(url: "https://github.com/apple/swift-algorithms", from: "1.0.0"),
     ],
     targets: [
         .target(
@@ -32,11 +32,11 @@ let package = Package(
               .enableExperimentalFeature("StrictConcurrency")
                 ]
             ),
-        
+
         .testTarget(
                     name: "CallParserUnitTests",
                     dependencies: ["CallParser"]
-                ),
+                )
 
     ]
 )

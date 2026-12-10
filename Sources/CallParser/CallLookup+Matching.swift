@@ -13,8 +13,27 @@ extension CallLookup {
       callSign: call,
       portablePrefixShapePatterns: portablePrefixShapePatterns
     )
-    guard callStructure.callStructureType != .invalid else { return [] }
-    return collectMatches(callStructure: callStructure)
+    let hits = callStructure.callStructureType == .invalid ? [] : collectMatches(callStructure: callStructure)
+    if !hits.isEmpty { return hits }
+
+    // Some valid portable prefixes have only a bare mask in the data and are
+    // therefore not recognized by CallStructure's portable-shape gate.
+    let parts = call.split(separator: "/", omittingEmptySubsequences: false)
+    guard parts.count == 2, !parts[0].isEmpty, !parts[1].isEmpty else { return [] }
+    let prefix = String(parts[0])
+    let baseCall = String(parts[1])
+    let base = CallStructure(callSign: baseCall, portablePrefixShapePatterns: portablePrefixShapePatterns)
+    let prefixStructure = CallStructure(callSign: prefix, portablePrefixShapePatterns: portablePrefixShapePatterns)
+    guard prefixStructure.callStructureType != .call, base.callStructureType == .call,
+          let bits = prefix.toCallBits() else { return [] }
+    let matches = bitsetIndex.unambiguousEntityCandidates(forPrefix: bits)
+    guard let entity = matches.first?.dxccEntity, let country = adifs[entity] else { return [] }
+    let candidates = [country]
+    var portable = base
+    portable.fullCall = call
+    portable.prefix = prefix
+    portable.callStructureType = .prefixCall
+    return buildHit(foundItems: candidates, callStructure: portable)
   }
 
   /// Local resolution chain used by ``lookupCall(callSign:)`` once QRZ is out
@@ -207,7 +226,24 @@ extension CallLookup {
     if foundItems.count == 1 {
       listByRank = foundItems
     } else {
-      listByRank = foundItems.sorted { $0.searchRank < $1.searchRank }
+      let candidate: String
+      switch callStructure.callStructureType {
+      case .prefixCall, .prefixCallPortable, .prefixCallText:
+        candidate = callStructure.prefix ?? callStructure.baseCall
+      default:
+        candidate = callStructure.baseCall
+      }
+      let preferred = preferredEntity(for: candidate)
+      listByRank = foundItems.sorted { left, right in
+        if left.searchRank != right.searchRank { return left.searchRank < right.searchRank }
+        let leftPreferred = left.dxccEntity == preferred
+        let rightPreferred = right.dxccEntity == preferred
+        if leftPreferred != rightPreferred { return leftPreferred }
+        if left.dxccEntity != right.dxccEntity { return left.dxccEntity < right.dxccEntity }
+        if left.fullPrefix != right.fullPrefix { return left.fullPrefix < right.fullPrefix }
+        if left.province != right.province { return left.province < right.province }
+        return left.city < right.city
+      }
     }
 
     var hitList: [Hit] = []

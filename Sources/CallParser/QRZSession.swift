@@ -17,7 +17,8 @@ import os
 /// This actor owns the session key, credentials, and rate-limiting state,
 /// ensuring thread-safe access from concurrent callers. The raw call sign
 /// dictionary is returned to the caller (CallLookup) for Hit construction.
-public actor QRZSession {
+public // swiftlint:disable:next type_body_length
+actor QRZSession {
 
   private let logger = Logger(subsystem: "com.w6op.CallParser", category: "QRZSession")
 
@@ -51,7 +52,6 @@ public actor QRZSession {
 
   /// Whether a valid session key is currently held.
   public var isActive: Bool { haveSessionKey }
-
   // MARK: - Logon
 
   /// Logs in to QRZ.com to obtain a session key.

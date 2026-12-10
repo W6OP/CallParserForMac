@@ -28,7 +28,9 @@ struct DataParserTests {
         for key in keys {
             #expect(result[key] == "value-\(key)")
         }
-        parser.populateCallSignDictionary(line: "<Message>first</Message><call>second</call>", callSignDictionary: &result)
+        parser.populateCallSignDictionary(
+            line: "<Message>first</Message><call>second</call>", callSignDictionary: &result
+        )
         #expect(result["call"] == "first</Message><call>second")
         #expect(result["Message"] == "value-Message")
     }

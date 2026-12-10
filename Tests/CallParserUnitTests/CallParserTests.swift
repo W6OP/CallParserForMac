@@ -10,7 +10,9 @@ import Testing
 @testable import CallParser
 
 @Suite("CallParser tests")
-struct CallParser_DemoTests {
+// The existing suite groups integration coverage for the public lookup API.
+// swiftlint:disable:next type_body_length
+struct CallParserDemoTests {
 
   let callLookup: CallLookup
 
@@ -28,7 +30,10 @@ struct CallParser_DemoTests {
     // Note: `OEM3SGU` and `OEM3SGU/3` are long-standing typos for `OE3SGU`
     // (Austria) and resolve to no hits under strict bitset matching, since
     // `OEM` is not a registered Austrian prefix shape.
-    let testCallSigns = ["TX9", "TX4YKP/R", "/KH0PR", "W6OP/4", "OEM3SGU/3", "AM70URE/8", "5N31/OK3CLA", "BV100", "BY1PK/VE6LB", "VE6LB/BY1PK", "DC3RJ/P/W3", "RAEM", "AJ3M/BY1RX", "4D71/N0NM", "OEM3SGU"]
+    let testCallSigns = [
+      "TX9", "TX4YKP/R", "/KH0PR", "W6OP/4", "OEM3SGU/3", "AM70URE/8", "5N31/OK3CLA",
+      "BV100", "BY1PK/VE6LB", "VE6LB/BY1PK", "DC3RJ/P/W3", "RAEM", "AJ3M/BY1RX", "4D71/N0NM", "OEM3SGU"
+    ]
 
     let testResult = [0, 7, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0]
 
@@ -57,7 +62,7 @@ struct CallParser_DemoTests {
     ("IO93ob", 53.0625, -0.7917),
     ("FN31pr", 41.7292, -72.7083),
     ("CM97", 37.5, -121.0),
-    ("cm97ax", 37.9792, -121.9583),
+    ("cm97ax", 37.9792, -121.9583)
   ])
   func maidenhead_returnsGridCentre(grid: String, latitude: Double, longitude: Double) throws {
     let coordinates = try #require(Maidenhead.coordinates(for: grid))
@@ -146,27 +151,27 @@ struct CallParser_DemoTests {
                        "IG0NFQ": (248, "Lazio;Umbria"),
                        "IG0NFU": (225, "Sardinia"),
                        "W6OP": (291, "CA"),
-                       "K6YK":(291, "CA"),
+                       "K6YK": (291, "CA"),
                        "TJ/W6OP": (406, "Cameroon"),
                        "W6OP/3B7": (004, "St. Brandon"),
-                       "KL6OP": (006, "Alaska") ,
+                       "KL6OP": (006, "Alaska"),
                        "YA6AA": (003, "Afghanistan"),
                        "3Y2/W6OP": (024, "Bouvet I."),
-                       "W6OP/VA6": (001, "Alberta") ,
-                       "VA6AY": (001, "Alberta") ,
-                       "CE7AA": (112, "Aisen;Los Lagos (Llanquihue, Isla Chiloe and Palena)") ,
-                       "3G0DA": (112, "Chile") ,
-                       "FK6DA": (512, "Chesterfield Is.") ,
-                       "BA6V": (318, "Hu Bei") ,
-                       "5J7AA": (116, "Arauca;Boyaca;Casanare;Santander") ,
-                       "TX4YKP/R": (298, "Wallis & Futuna Is.") ,
-                       "TX4YKP/B": (162, "New Caledonia") ,
-                       "TX4YKP": (509, "Marquesas I.") ,
-                       "TX5YKP": (175, "French Polynesia") ,
-                       "TX6YKP": (036, "Clipperton I.") ,
-                       "TX7YKP": (512, "Chesterfield Is.") ,
-                       "TX8YKP": (508, "Austral I.") ,
-                       "KG4AA": (105, "Guantanamo Bay") ,
+                       "W6OP/VA6": (001, "Alberta"),
+                       "VA6AY": (001, "Alberta"),
+                       "CE7AA": (112, "Aisen;Los Lagos (Llanquihue, Isla Chiloe and Palena)"),
+                       "3G0DA": (112, "Chile"),
+                       "FK6DA": (512, "Chesterfield Is."),
+                       "BA6V": (318, "Hu Bei"),
+                       "5J7AA": (116, "Arauca;Boyaca;Casanare;Santander"),
+                       "TX4YKP/R": (298, "Wallis & Futuna Is."),
+                       "TX4YKP/B": (162, "New Caledonia"),
+                       "TX4YKP": (509, "Marquesas I."),
+                       "TX5YKP": (175, "French Polynesia"),
+                       "TX6YKP": (036, "Clipperton I."),
+                       "TX7YKP": (512, "Chesterfield Is."),
+                       "TX8YKP": (508, "Austral I."),
+                       "KG4AA": (105, "Guantanamo Bay"),
                        "KG4AAA": (291, "AL;FL;GA;KY;NC;SC;TN;VA"),
                        "BS4BAY/P": (506, "Scarborough Reef"),
                        "CT8AA": (149, "Azores"),

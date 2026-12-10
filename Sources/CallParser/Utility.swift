@@ -21,8 +21,11 @@ public struct Hit: Identifiable, Hashable, Sendable {
   public var province = ""             // province
   public var city = ""                 // city
   public var county = ""
+  // swiftlint:disable:next identifier_name
   public var dxcc_entity = 0           // dxcc_entity
+  // swiftlint:disable:next identifier_name
   public var cq_zone = Set<Int>()           // cq_zone
+  // swiftlint:disable:next identifier_name
   public var itu_zone = Set<Int>()          // itu_zone
   public var continent = ""            // continent
   public var timeZone = ""             // time_zone
